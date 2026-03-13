@@ -1,0 +1,69 @@
+---
+title: "DFT — Implementación desde cero"
+---
+
+## La Transformada Discreta de Fourier
+
+La DFT calcula el contenido frecuencial de una señal. Para cada frecuencia $f$,
+calculamos qué tanto de esa frecuencia está presente en la señal $s(t)$:
+
+$$
+S(f) = \sum_{n=0}^{N} s(t_n) \cos(2\pi f t_n) - i \sum_{n=0}^{N} s(t_n) \sin(2\pi f t_n)
+$$
+
+## Señal de prueba
+
+Usamos una sinusoide pura a $f_0 = 330$ Hz:
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+fs = 44100
+ts = 1/fs
+f0 = 330
+t0 = 1/f0
+
+ti = 0.0 * t0
+tf = 10 * t0
+Nt = int((tf - ti) * fs)
+t  = np.array([ti + it * ts for it in range(Nt + 1)])
+st = np.sin(2.0 * np.pi * f0 * t)
+
+plt.figure(figsize=(8, 3))
+plt.plot(t, st, 'k', linewidth=0.8)
+plt.title('Señal en el dominio del tiempo')
+plt.xlabel('t (s)')
+plt.ylabel('s(t)')
+plt.grid(alpha=0.4)
+plt.tight_layout()
+plt.show()
+```
+
+## Cálculo del espectro
+```{python}
+Nf  = 100
+fi  = 0.0 * f0
+ff  = 2.0 * f0
+df  = (ff - fi) / Nf
+f   = np.array([fi + ic * df for ic in range(Nf + 1)])
+sfr = np.zeros(Nf + 1)
+sfi = np.zeros(Nf + 1)
+
+for ic in range(Nf + 1):
+    for it in range(Nt + 1):
+        sfr[ic] += np.cos(2*np.pi*f0*t[it]) * np.cos(2*np.pi*f[ic]*t[it])
+        sfi[ic] += np.cos(2*np.pi*f0*t[it]) * np.sin(2*np.pi*f[ic]*t[it])
+
+sf = np.sqrt(sfr**2 + sfi**2)
+
+plt.figure(figsize=(6, 4))
+plt.plot(f / f0, sf, 'k')
+plt.title('Espectro de frecuencias')
+plt.xlabel('f / f₀')
+plt.ylabel('|S(f)|')
+plt.grid(alpha=0.4)
+plt.tight_layout()
+plt.show()
+```
+
+El pico aparece exactamente en $f = f_0$, como se espera para una sinusoide pura.

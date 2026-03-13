@@ -1,0 +1,9 @@
+---
+title: "Análisis de Fourier"
+---
+
+Esta sección cubre las principales herramientas del análisis de Fourier.
+
+## Contenido
+
+- [DFT — Implementación desde cero](dft-homemade.qmd)

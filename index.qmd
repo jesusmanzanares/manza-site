@@ -1,0 +1,11 @@
+---
+title: "Jesus Manzanares Martinez"
+---
+
+Página personal con resultados de investigación y material de cursos.
+
+## Temas
+
+- [Análisis de Fourier](fourier/index.qmd)
+- [Electromagnetismo](electromagnetismo/index.qmd)
+- [Investigación con MEEP](meep/index.qmd)

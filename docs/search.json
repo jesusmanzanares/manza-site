@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "fourier/dft-homemade.html",
+    "href": "fourier/dft-homemade.html",
+    "title": "DFT — Implementación desde cero",
+    "section": "",
+    "text": "La DFT calcula el contenido frecuencial de una señal. Para cada frecuencia \\(f\\), calculamos qué tanto de esa frecuencia está presente en la señal \\(s(t)\\):\n\\[\nS(f) = \\sum_{n=0}^{N} s(t_n) \\cos(2\\pi f t_n) - i \\sum_{n=0}^{N} s(t_n) \\sin(2\\pi f t_n)\n\\]"
+  },
+  {
+    "objectID": "fourier/dft-homemade.html#la-transformada-discreta-de-fourier",
+    "href": "fourier/dft-homemade.html#la-transformada-discreta-de-fourier",
+    "title": "DFT — Implementación desde cero",
+    "section": "",
+    "text": "La DFT calcula el contenido frecuencial de una señal. Para cada frecuencia \\(f\\), calculamos qué tanto de esa frecuencia está presente en la señal \\(s(t)\\):\n\\[\nS(f) = \\sum_{n=0}^{N} s(t_n) \\cos(2\\pi f t_n) - i \\sum_{n=0}^{N} s(t_n) \\sin(2\\pi f t_n)\n\\]"
+  },
+  {
+    "objectID": "fourier/dft-homemade.html#señal-de-prueba",
+    "href": "fourier/dft-homemade.html#señal-de-prueba",
+    "title": "DFT — Implementación desde cero",
+    "section": "Señal de prueba",
+    "text": "Señal de prueba\nUsamos una sinusoide pura a \\(f_0 = 330\\) Hz:\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nfs = 44100\nts = 1/fs\nf0 = 330\nt0 = 1/f0\n\nti = 0.0 * t0\ntf = 10 * t0\nNt = int((tf - ti) * fs)\nt  = np.array([ti + it * ts for it in range(Nt + 1)])\nst = np.sin(2.0 * np.pi * f0 * t)\n\nplt.figure(figsize=(8, 3))\nplt.plot(t, st, 'k', linewidth=0.8)\nplt.title('Señal en el dominio del tiempo')\nplt.xlabel('t (s)')\nplt.ylabel('s(t)')\nplt.grid(alpha=0.4)\nplt.tight_layout()\nplt.show()"
+  },
+  {
+    "objectID": "fourier/dft-homemade.html#cálculo-del-espectro",
+    "href": "fourier/dft-homemade.html#cálculo-del-espectro",
+    "title": "DFT — Implementación desde cero",
+    "section": "Cálculo del espectro",
+    "text": "Cálculo del espectro\n\n\nCode\nNf  = 100\nfi  = 0.0 * f0\nff  = 2.0 * f0\ndf  = (ff - fi) / Nf\nf   = np.array([fi + ic * df for ic in range(Nf + 1)])\nsfr = np.zeros(Nf + 1)\nsfi = np.zeros(Nf + 1)\n\nfor ic in range(Nf + 1):\n    for it in range(Nt + 1):\n        sfr[ic] += np.cos(2*np.pi*f0*t[it]) * np.cos(2*np.pi*f[ic]*t[it])\n        sfi[ic] += np.cos(2*np.pi*f0*t[it]) * np.sin(2*np.pi*f[ic]*t[it])\n\nsf = np.sqrt(sfr**2 + sfi**2)\n\nplt.figure(figsize=(6, 4))\nplt.plot(f / f0, sf, 'k')\nplt.title('Espectro de frecuencias')\nplt.xlabel('f / f₀')\nplt.ylabel('|S(f)|')\nplt.grid(alpha=0.4)\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\nEl pico aparece exactamente en \\(f = f_0\\), como se espera para una sinusoide pura."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jesus Manzanares Martinez",
+    "section": "",
+    "text": "Página personal con resultados de investigación y material de cursos."
+  },
+  {
+    "objectID": "index.html#temas",
+    "href": "index.html#temas",
+    "title": "Jesus Manzanares Martinez",
+    "section": "Temas",
+    "text": "Temas\n\nAnálisis de Fourier\nElectromagnetismo\nInvestigación con MEEP"
+  },
+  {
+    "objectID": "fourier/index.html",
+    "href": "fourier/index.html",
+    "title": "Análisis de Fourier",
+    "section": "",
+    "text": "Esta sección cubre las principales herramientas del análisis de Fourier."
+  },
+  {
+    "objectID": "fourier/index.html#contenido",
+    "href": "fourier/index.html#contenido",
+    "title": "Análisis de Fourier",
+    "section": "Contenido",
+    "text": "Contenido\n\nDFT — Implementación desde cero"
+  }
+]

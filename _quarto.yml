@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Jesus Manzanares Martinez"
+  navbar:
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Análisis de Fourier"
+        href: fourier/index.qmd
+      - text: "Electromagnetismo"
+        href: electromagnetismo/index.qmd
+
+format:
+  html:
+    theme: cosmo
+    code-fold: true
+    toc: true
